@@ -20,8 +20,10 @@ BEATS = (
 def tell(beats):
     """The beats as one line, or an error naming what broke."""
     excuse = " ".join(beats)
-    if len(excuse) > LIMIT or "\n" in excuse:
-        raise ValueError(f"needs one line of at most {LIMIT} characters, got {len(excuse)}")
+    if not excuse.isprintable():
+        raise ValueError("a line break, tab or control character slipped in")
+    if len(excuse) > LIMIT:
+        raise ValueError(f"{len(excuse) - LIMIT} characters over the limit of {LIMIT}")
     if min(beats, key=len) != beats[-1]:
         raise ValueError("the last beat has to be the shortest")
     if "alone" in " ".join(beats[:-1]):
